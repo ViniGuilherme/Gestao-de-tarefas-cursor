@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-success">
+                <i class="fas fa-envelope me-3"></i>Entre em Contato
+            </h1>
+            <p class="lead">Tem alguma dúvida ou sugestão? Envie uma mensagem!</p>
+            <hr class="my-4">
+        </div>
+    </div>
+</div>
+
+{% if sucesso %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <strong>Sucesso!</strong> Sua mensagem foi enviada com sucesso, {{ nome }}!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-paper-plane me-2"></i>Formulário de Contato
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="contactForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nome" class="form-label">
+                                <i class="fas fa-user me-1"></i>Nome Completo *
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="nome" 
+                                   name="nome" 
+                                   required 
+                                   minlength="2"
+                                   value="{{ request.form.nome or '' }}">
+                            <div class="invalid-feedback">
+                                Por favor, insira seu nome completo.
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-1"></i>E-mail *
+                            </label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="email" 
+                                   name="email" 
+                                   required
+                                   value="{{ request.form.email or '' }}">
+                            <div class="invalid-feedback">
+                                Por favor, insira um e-mail válido.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="assunto" class="form-label">
+                            <i class="fas fa-tag me-1"></i>Assunto
+                        </label>
+                        <select class="form-select" id="assunto" name="assunto">
+                            <option value="">Selecione um assunto...</option>
+                            <option value="duvida" {% if request.form.assunto == 'duvida' %}selected{% endif %}>Dúvida</option>
+                            <option value="sugestao" {% if request.form.assunto == 'sugestao' %}selected{% endif %}>Sugestão</option>
+                            <option value="bug" {% if request.form.assunto == 'bug' %}selected{% endif %}>Reportar Bug</option>
+                            <option value="outro" {% if request.form.assunto == 'outro' %}selected{% endif %}>Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="mensagem" class="form-label">
+                            <i class="fas fa-comment me-1"></i>Mensagem *
+                        </label>
+                        <textarea class="form-control" 
+                                  id="mensagem" 
+                                  name="mensagem" 
+                                  rows="5" 
+                                  required 
+                                  minlength="10"
+                                  placeholder="Digite sua mensagem aqui...">{{ request.form.mensagem or '' }}</textarea>
+                        <div class="invalid-feedback">
+                            Por favor, insira uma mensagem com pelo menos 10 caracteres.
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                            <label class="form-check-label" for="newsletter">
+                                Desejo receber atualizações sobre o projeto
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-undo me-1"></i>Limpar
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-paper-plane me-1"></i>Enviar Mensagem
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-map-marker-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Localização</h5>
+                <p class="card-text">Desenvolvido com ❤️ no Brasil</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-clock fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Resposta</h5>
+                <p class="card-text">Respondemos em até 24 horas</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-headset fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Suporte</h5>
+                <p class="card-text">Estamos aqui para ajudar</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Validação do formulário
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    const form = event.target;
+    
+    if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    
+    form.classList.add('was-validated');
+});
+
+// Validação em tempo real
+document.getElementById('nome').addEventListener('input', function() {
+    this.setCustomValidity('');
+    if (this.validity.tooShort) {
+        this.setCustomValidity('O nome deve ter pelo menos 2 caracteres.');
+    }
+});
+
+document.getElementById('mensagem').addEventListener('input', function() {
+    this.setCustomValidity('');
+    if (this.validity.tooShort) {
+        this.setCustomValidity('A mensagem deve ter pelo menos 10 caracteres.');
+    }
+});
+
+// Contador de caracteres para a mensagem
+document.getElementById('mensagem').addEventListener('input', function() {
+    const maxLength = 500;
+    const currentLength = this.value.length;
+    const remaining = maxLength - currentLength;
+    
+    // Remove contador anterior se existir
+    let counter = this.parentNode.querySelector('.char-counter');
+    if (!counter) {
+        counter = document.createElement('small');
+        counter.className = 'char-counter text-muted';
+        this.parentNode.appendChild(counter);
+    }
+    
+    if (remaining < 0) {
+        counter.className = 'char-counter text-danger';
+        counter.textContent = `Excedeu ${Math.abs(remaining)} caracteres`;
+    } else if (remaining < 50) {
+        counter.className = 'char-counter text-warning';
+        counter.textContent = `${remaining} caracteres restantes`;
+    } else {
+        counter.className = 'char-counter text-muted';
+        counter.textContent = `${remaining} caracteres restantes`;
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-success">
+                <i class="fas fa-info-circle me-3"></i>Sobre o Projeto
+            </h1>
+            <p class="lead">Conheça mais sobre o Ecorobust e suas tecnologias</p>
+            <hr class="my-4">
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-project-diagram me-2"></i>Visão Geral
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    O <strong>Ecorobust</strong> é um esqueleto de aplicação web desenvolvido com Flask, 
+                    um microframework Python conhecido por sua simplicidade e flexibilidade. 
+                    Este projeto foi criado para demonstrar as melhores práticas de desenvolvimento 
+                    web com Python.
+                </p>
+                <p class="card-text">
+                    O nome "Ecorobust" combina os conceitos de <em>ecologia</em> (código limpo e sustentável) 
+                    e <em>robustez</em> (estrutura sólida e confiável), refletindo nossa filosofia 
+                    de desenvolvimento.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>Tecnologias Utilizadas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Backend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-python me-2"></i>Python 3.x</li>
+                            <li><i class="fas fa-flask me-2"></i>Flask Framework</li>
+                            <li><i class="fas fa-code me-2"></i>Jinja2 Templates</li>
+                            <li><i class="fas fa-database me-2"></i>Werkzeug</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Frontend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fab fa-html5 me-2"></i>HTML5</li>
+                            <li><i class="fab fa-css3-alt me-2"></i>CSS3</li>
+                            <li><i class="fab fa-js me-2"></i>JavaScript</li>
+                            <li><i class="fab fa-bootstrap me-2"></i>Bootstrap 5</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>Características Principais
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-info">Arquitetura</h6>
+                        <ul>
+                            <li>Padrão MVC (Model-View-Controller)</li>
+                            <li>Separação clara de responsabilidades</li>
+                            <li>Estrutura modular e escalável</li>
+                            <li>Configuração flexível</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-info">Funcionalidades</h6>
+                        <ul>
+                            <li>Sistema de roteamento RESTful</li>
+                            <li>Templates reutilizáveis</li>
+                            <li>API JSON funcional</li>
+                            <li>Formulários interativos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>Começando
+                </h5>
+            </div>
+            <div class="card-body">
+                <h6>Para executar o projeto:</h6>
+                <ol class="small">
+                    <li>Ative o ambiente virtual</li>
+                    <li>Instale as dependências</li>
+                    <li>Execute <code>python app.py</code></li>
+                    <li>Acesse <code>http://localhost:5000</code></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-code-branch me-2"></i>Estrutura do Projeto
+                </h5>
+            </div>
+            <div class="card-body">
+                <pre class="small text-muted">
+Ecorobust/
+├── app.py
+├── requirements.txt
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── sobre.html
+│   └── contato.html
+├── static/
+│   ├── css/
+│   └── js/
+└── venv/
+                </pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-heart me-2"></i>Contribuição
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text small">
+                    Este é um projeto de código aberto. Contribuições são bem-vindas! 
+                    Sinta-se à vontade para:
+                </p>
+                <ul class="small">
+                    <li>Reportar bugs</li>
+                    <li>Sugerir melhorias</li>
+                    <li>Enviar pull requests</li>
+                    <li>Compartilhar ideias</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

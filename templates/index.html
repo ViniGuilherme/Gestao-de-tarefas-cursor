@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-success">
+                <i class="fas fa-leaf me-3"></i>Bem-vindo ao Ecorobust
+            </h1>
+            <p class="lead">Uma aplicação Flask simples, robusta e sustentável</p>
+            <hr class="my-4">
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <i class="fas fa-rocket fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Rápido</h5>
+                <p class="card-text">Desenvolvimento ágil com Flask, framework Python moderno e eficiente.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Robusto</h5>
+                <p class="card-text">Estrutura sólida e código limpo para aplicações em produção.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Sustentável</h5>
+                <p class="card-text">Arquitetura limpa e manutenível para o longo prazo.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-info-circle me-2"></i>Status da API
+                </h5>
+                <p class="card-text">Verifique o status da aplicação em tempo real:</p>
+                <button class="btn btn-success" onclick="checkStatus()">
+                    <i class="fas fa-sync-alt me-2"></i>Verificar Status
+                </button>
+                <div id="status-result" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-code me-2"></i>Funcionalidades
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Rotas básicas configuradas</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Sistema de templates Jinja2</li>
+                    <li><i class="fas fa-check text-success me-2"></i>API REST simples</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Formulários funcionais</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Design responsivo com Bootstrap</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-tools me-2"></i>Próximos Passos
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-arrow-right text-primary me-2"></i>Adicionar banco de dados</li>
+                    <li><i class="fas fa-arrow-right text-primary me-2"></i>Implementar autenticação</li>
+                    <li><i class="fas fa-arrow-right text-primary me-2"></i>Criar mais endpoints da API</li>
+                    <li><i class="fas fa-arrow-right text-primary me-2"></i>Adicionar testes automatizados</li>
+                    <li><i class="fas fa-arrow-right text-primary me-2"></i>Configurar deploy</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function checkStatus() {
+    fetch('/api/status')
+        .then(response => response.json())
+        .then(data => {
+            const resultDiv = document.getElementById('status-result');
+            resultDiv.innerHTML = `
+                <div class="alert alert-success">
+                    <strong>Status:</strong> ${data.status}<br>
+                    <strong>Mensagem:</strong> ${data.message}<br>
+                    <strong>Versão:</strong> ${data.version}
+                </div>
+            `;
+        })
+        .catch(error => {
+            const resultDiv = document.getElementById('status-result');
+            resultDiv.innerHTML = `
+                <div class="alert alert-danger">
+                    <strong>Erro:</strong> Não foi possível conectar com a API
+                </div>
+            `;
+        });
+}
+</script>
+{% endblock %}
